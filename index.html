@@ -559,12 +559,13 @@ html[data-anim="back"]::view-transition-new(root){animation:sk-new .6s cubic-bez
 .cases .case{position:sticky;top:var(--st,88px);transform-origin:50% 0;will-change:transform}
 .cases .case+.case{box-shadow:0 -14px 18px -14px rgba(20,25,70,.22)}
 @media (prefers-reduced-motion:reduce){.cases .case{position:relative;top:auto;transform:none!important}}
-#billy-q{width:100%;margin-left:0}
-#billy-q .q-tile{background:#f1f3fa;border-radius:clamp(14px,2vw,22px);padding:clamp(16px,3vw,32px);text-align:center}
-#billy-q .q-img{width:min(100%,448px);margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding-bottom:clamp(4px,.8vw,9px);box-shadow:0 8px 28px rgba(20,25,70,.08)}
-#billy-q .q-img img{display:block;width:100%;height:auto;border:0;border-radius:0}
-#billy-q .q-cap{margin:12px auto 0;color:#8a8a8a;font-size:12px;line-height:1.45;font-weight:400}
-@media (max-width:576px){#billy-q .q-img{width:100%}}
+.fb-quote{width:100%;margin-left:0}
+.fb-quote .q-tile{background:#f1f3fa;border-radius:clamp(14px,2vw,22px);padding:clamp(16px,3vw,32px);text-align:center}
+.fb-quote .q-img{width:min(100%,448px);margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding-bottom:clamp(4px,.8vw,9px);box-shadow:0 8px 28px rgba(20,25,70,.08)}
+.fb-quote .q-img img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0}
+.fb-quote .q-cap{margin:12px auto 0;color:#8a8a8a;font-size:12px;line-height:1.45;font-weight:400}
+.fb-quote .q-img.flush{padding-bottom:0}
+@media (max-width:576px){.fb-quote .q-img{width:100%}}
 img[data-sk]{background:linear-gradient(100deg,#f0f0ee 30%,#fafaf8 50%,#f0f0ee 70%) 0 0/220% 100%;animation:skm 1.4s linear infinite;color:transparent}
 .cs-frame img[data-sk]{background:none;animation:none}
 @keyframes skm{to{background-position:-220% 0}}
@@ -670,7 +671,7 @@ img[data-sk]{background:linear-gradient(100deg,#f0f0ee 30%,#fafaf8 50%,#f0f0ee 7
       <h2>Summary</h2>
       <dl><div class="row"><dt>Role</dt><dd>Senior Product Designer</dd></div><div class="row"><dt>Period</dt><dd>2025–2026</dd></div><div class="row"><dt>Team</dt><dd>Senior Product Designer, Product Owner, Tech Lead, four engineers, and one QA engineer</dd></div><div class="row"><dt>Status</dt><dd>Design work completed. The redesign has been rolling out in phases for about a year, and the broader rollout is still in progress.</dd></div><div class="row"><dt>Objectives</dt><dd><ul><li>Bring patient information, reports, and enrollment details together in one profile.</li><li>Make the portal’s main tables and patient statuses easier to understand.</li><li>Simplify new patient enrollment and establish consistent UI patterns across the portal.</li></ul></dd></div><div class="row"><dt>Outcome</dt><dd>The redesign connected three core areas of the portal through a shared patient profile. Each entry point leads to the section relevant to the task. The project also included a redesigned enrollment form and a design system for the portal.</dd></div></dl>
     </section>
-    <figure class="cs-fig st-quote" id="billy-q"><div class="q-tile"><div class="q-img"><img data-sk src="assets/slack-message-from-the-product-manager-i-dd6faa43.jpg" alt="Slack message from the product manager: I really enjoy working with you, you always push to simplify. When the easy thought is to add another report status, you intuitively know that we should redefine existing categories instead of adding new ones." style="aspect-ratio:1280/492" loading="lazy"></div><figcaption class="q-cap">Feedback from the Product Owner</figcaption></div></figure>
+    <figure class="cs-fig st-quote fb-quote" id="billy-q"><div class="q-tile"><div class="q-img"><img data-sk src="assets/slack-message-from-the-product-manager-i-dd6faa43.jpg" alt="Slack message from the product manager: I really enjoy working with you, you always push to simplify. When the easy thought is to add another report status, you intuitively know that we should redefine existing categories instead of adding new ones." loading="lazy"></div><figcaption class="q-cap">Feedback from the Product Owner</figcaption></div></figure>
     <!-- DRAFT METRICS: edit the Before and After values in the two <span>s of each metric, and the label in <p> -->
     
     <!-- FEATURE 1. -->
@@ -783,7 +784,7 @@ img[data-sk]{background:linear-gradient(100deg,#f0f0ee 30%,#fafaf8 50%,#f0f0ee 7
       <dl><div class="row"><dt>Role</dt><dd>Product Designer</dd></div><div class="row"><dt>Project stage</dt><dd>Concept and interactive prototype</dd></div><div class="row"><dt>Scope</dt><dd>Product concept, editor design, interaction design, and prototyping</dd></div></dl>
       <p class="note">A founder brought us the idea for an AI-assisted 3D modeling and printing service. We explored the technical feasibility and designed a prototype to show investors how the experience could work. The central design question was how much control to give someone who had never used a 3D editor before.</p>
     </section>
-    <figure class="cs-quote"><img data-sk src="assets/slack-message-from-shuyu-lin-absolutely-868cc512.jpg" alt="Slack message from Shuyu Lin: Absolutely love this, Elena!! You really have magic to turn things pretty" style="aspect-ratio:1194/374" loading="lazy"><figcaption>Feedback from a Coco Factory founder</figcaption></figure>
+    <figure class="cs-fig fb-quote"><div class="q-tile"><div class="q-img flush"><img data-sk src="assets/slack-message-from-shuyu-lin-absolutely-868cc512.jpg" alt="Slack message from Shuyu Lin: Absolutely love this, Elena!! You really have magic to turn things pretty" loading="lazy"></div><figcaption class="q-cap">Feedback from a Coco Factory founder</figcaption></div></figure>
     <!-- FEATURE 1. -->
     <section class="cs-sec"><span class="n">01</span><h2>Canvas</h2>
       <p>I designed the workspace around a canvas, a small toolbar, and an AI chat. The toolbar gave people a few familiar ways to start: choose an object from a library, add a basic shape like a sphere or cube, or adjust an existing model.</p>
