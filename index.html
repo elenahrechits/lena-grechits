@@ -1128,6 +1128,8 @@ document.querySelectorAll('.card').forEach(function(c){
       runs.forEach(function(r){var re=/\S+/g,m,first=true;
         while((m=re.exec(r.t))){words.push({t:m[0],f:m[0]==='→'?'F3':r.f,a:first&&words.length>0&&!prevSp&&m.index===0});first=false;}
         prevSp=/\s$/.test(r.t);});
+      for(var gi=words.length-2;gi>=0;gi--){var a1=words[gi],b1=words[gi+1];
+        if(/^[A-Za-z]{1,3}$/.test(a1.t)&&a1.f===b1.f&&!b1.a&&a1.f!=='F3'){a1.t=a1.t+' '+b1.t;words.splice(gi+1,1);}}
       var lines=[],line=[],w=0;
       words.forEach(function(wd){
         var ww=tw(wd.f,wd.t,sz),sp=(line.length&&!wd.a)?tw(line[line.length-1].f,' ',sz):0;
@@ -1422,6 +1424,18 @@ document.querySelectorAll('.card').forEach(function(c){
   addEventListener('scroll',onS,{passive:true});addEventListener('resize',layout);addEventListener('load',layout);
   new MutationObserver(function(){layout();}).observe(document.getElementById('top'),{attributes:true,attributeFilter:['hidden']});
   layout();setTimeout(layout,600);
+})();</script>
+<script>(function(){
+  var NB='\u00a0',SKIP=/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT|CODE|PRE)$/;
+  var mid=/(?<![\w\u2019'\u2018\-\/.])([A-Za-z]{1,3}) +(?=[^\s])/g,end=/(?<![\w\u2019'\u2018\-\/.])([A-Za-z]{1,3}) $/;
+  function glue(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,list=[];
+    while((n=w.nextNode())){if(!SKIP.test(n.parentNode.nodeName))list.push(n);}
+    list.forEach(function(t){var v=t.nodeValue;if(v.length<3)return;
+      var r=v.replace(mid,'$1'+NB).replace(end,'$1'+NB);if(r!==v)t.nodeValue=r;});
+  }
+  glue(document.body);
+  window.glueSmallWords=glue;
 })();</script>
 <script>(function(){function done(i){i.removeAttribute('data-sk')}[].forEach.call(document.querySelectorAll('img[data-sk]'),function(i){if(i.complete&&i.naturalWidth)done(i);else{i.addEventListener('load',function(){done(i)});i.addEventListener('error',function(){done(i)})}});})();</script></body>
 </html>
