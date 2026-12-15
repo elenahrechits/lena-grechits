@@ -273,6 +273,7 @@ a.cv:hover svg{transform:translateY(2px)}
 .cv-intro{margin:10px 0 0;max-width:64ch;color:#333}
 .cv-job ul{margin:11px 0 0;padding-left:0;list-style:none}
 .cv-job li{margin:0 0 .6em;padding-left:1.1em;max-width:68ch;color:#333}
+.cv-sub{margin:20px 0 0;font-size:.9em;font-weight:600;color:var(--mute);letter-spacing:.01em}
 .cv-job li b{font-weight:600;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -837,7 +838,16 @@ img[data-sk]{background:linear-gradient(100deg,#f0f0ee 30%,#fafaf8 50%,#f0f0ee 7
     </section>
     <section class="cv-job">
       <div class="cv-jobhead"><h2>Paralect · <span class="cv-role">UX/UI Designer → Head of Design</span></h2><p class="cv-dates">2021 – 2025</p></div>
-      <p class="cv-intro">Progressed from UX/UI Designer to Head of Design, leading the design team, hiring designers, and overseeing design quality across client projects.</p>
+      <p class="cv-intro">Progressed from UX/UI Designer to Head of Design.</p>
+      <h3 class="cv-sub">Head of Design</h3>
+      <ul>
+        <li>Hired a team of 8+ designers. Started a practice of hiring designers for specific projects rather than full-time, because the business needed it.</li>
+        <li>Interviewed 50+ designers and reviewed 200+ portfolios.</li>
+        <li>Co-founded Salt &amp; Bold, a design studio inside Paralect, and launched new services and design directions: landing pages, pitch decks, logo and branding, and quick prototypes.</li>
+        <li>Mentored designers and oversaw design quality across client projects.</li>
+        <li>Took part in calls with prospective clients, helping to sell each new project and present the design perspective.</li>
+      </ul>
+      <h3 class="cv-sub">UX/UI Designer</h3>
       <ul>
         <li><b>Exopulse.</b> Wearable rehabilitation system. Designed three connected products: a patient app, a clinician tablet app, and an admin portal. The MVP connected device setup, guided therapy, and remote monitoring for early clinical validation.</li>
         <li><b>Formel Skin.</b> Online dermatology consultation service. Redesigned the core flow, from uploading skin photos and messaging a doctor to receiving a diagnosis and ordering prescribed treatment.</li>
@@ -1045,7 +1055,7 @@ document.querySelectorAll('.card').forEach(function(c){
     var jobs=[].map.call(root.querySelectorAll('.cv-job'),function(j){
       var d=j.querySelector('.cv-dates'),n=j.querySelector('.cv-intro');
       return {head:j.querySelector('h2').textContent.trim(),dates:d?d.textContent.trim():'',intro:n?n.textContent.trim():'',
-        items:[].map.call(j.querySelectorAll('li'),function(li){return [].map.call(li.childNodes,function(nd){return {t:nd.textContent,f:nd.nodeName==='B'?'F2':'F1'};}).filter(function(r){return r.t;});})};
+        items:[].map.call(j.querySelectorAll('h3.cv-sub,li'),function(li){if(li.tagName==='H3')return {sub:li.textContent.trim()};return [].map.call(li.childNodes,function(nd){return {t:nd.textContent,f:nd.nodeName==='B'?'F2':'F1'};}).filter(function(r){return r.t;});})};
     });
     var PW=595.28,PH=841.89,ML=54,MR=54,MT=62,MB=58,CW=PW-ML-MR,pages=[],cur=null,y=0;
     function np(){cur=[];pages.push(cur);y=PH-MT;}
@@ -1083,7 +1093,7 @@ document.querySelectorAll('.card').forEach(function(c){
       hl.forEach(function(l,i){if(y-17<MB)np();y-=17;draw(l,ML,y,12.5,'0.07');});
       y-=3;
       if(j.intro){ln([{t:j.intro,f:'F1'}],ML,CW,10,14,'0.2');y-=3;}
-      j.items.forEach(function(it){ln(it,ML+14,CW-14,10,14,'0.2',true);y-=4;});
+      j.items.forEach(function(it){if(it.sub){if(y-40<MB)np();y-=6;ln([{t:it.sub,f:'F2'}],ML,CW,10,14,'0.42');y-=2;return;}ln(it,ML+14,CW-14,10,14,'0.2',true);y-=4;});
     });
     var objs=[],n=pages.length,kids=[];
     for(var i=0;i<n;i++)kids.push((8+2*i)+' 0 R');
