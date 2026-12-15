@@ -1141,6 +1141,13 @@ document.querySelectorAll('.card').forEach(function(c){
     np();
     ln([{t:NAME,f:'F2'}],ML,CW,22,26,'0.07');
     ln([{t:CONTACT,f:'F1'}],ML,CW,10,14,'0.42');
+    var LINKS=[['Dribbble','dribbble.com/grechits','https://dribbble.com/grechits'],['LinkedIn','linkedin.com/in/grechits','https://www.linkedin.com/in/grechits/'],['X','x.com/LGrechits','https://x.com/LGrechits']],annots=[];
+    (function(){var x=ML,sz=10;y-=14;
+      LINKS.forEach(function(L,i){
+        var pre=(i?'  ·  ':'')+L[0]+': ';put('F1',sz,x,y,pre,'0.42');x+=tw('F1',pre,sz);
+        var w=tw('F1',L[1],sz);cur.push('0.24 0.35 1 rg BT /F1 '+sz+' Tf '+x.toFixed(2)+' '+y.toFixed(2)+' Td '+lit(bytesOf(L[1]))+' Tj ET');
+        annots.push({p:pages.length-1,r:[x,y-2.5,x+w,y+sz],u:L[2]});x+=w;});
+    })();
     y-=6;
     jobs.forEach(function(j){
       if(y-80<MB)np();
@@ -1162,7 +1169,9 @@ document.querySelectorAll('.card').forEach(function(c){
     objs[5]='<< /Title '+lit(bytesOf(NAME+' - CV'))+' /Author '+lit(bytesOf(NAME))+' >>';
     pages.forEach(function(c,i){var d=c.join('\n');
       objs[6+2*i]='<< /Length '+d.length+' >>\nstream\n'+d+'\nendstream';
-      objs[7+2*i]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents '+(7+2*i)+' 0 R >>';});
+      var refs=[];annots.forEach(function(a,k){if(a.p===i)refs.push((6+2*n+k+1)+' 0 R');});
+      objs[7+2*i]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents '+(7+2*i)+' 0 R'+(refs.length?' /Annots ['+refs.join(' ')+']':'')+' >>';});
+    annots.forEach(function(a,k){objs[6+2*n+k]='<< /Type /Annot /Subtype /Link /Rect ['+a.r.map(function(v){return v.toFixed(2);}).join(' ')+'] /Border [0 0 0] /A << /S /URI /URI '+lit(bytesOf(a.u))+' >> >>';});
     var out='%PDF-1.4\n%âãÏÓ\n',offs=[];
     objs.forEach(function(o,i){offs.push(out.length);out+=(i+1)+' 0 obj\n'+o+'\nendobj\n';});
     var xr=out.length;out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
