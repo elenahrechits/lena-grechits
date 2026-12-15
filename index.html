@@ -582,6 +582,16 @@ html[data-anim="back"]::view-transition-new(root){animation:sk-new .6s cubic-bez
 .pg-fb .sl-t{margin-left:6px;color:#8a8a8a;font-size:12px}
 .pg-fb .sl-b p{margin:2px 0 0;font-size:15px;line-height:1.45;max-width:none}
 .pg-fb .pgfb-cap{text-align:center;color:#8a8a8a;font-size:12px;line-height:1.45}
+@media (max-width:576px){
+.pg-item.pg-fb{padding:10px;font-size:12px}
+.pg-fb .sl-msg{flex-direction:column;gap:8px;padding:12px 12px 14px;border-radius:12px}
+.pg-item.pg-fb img.sl-av{width:32px;height:32px;margin-top:0}
+.pg-fb .sl-b b{font-size:13px}
+.pg-fb .sl-t{font-size:11px;margin-left:4px}
+.pg-fb .sl-b p{font-size:12.5px;line-height:1.4;margin-top:4px}
+.pg-fb .pgfb-cap{font-size:11px}
+.pgfb-in{gap:8px}
+}
 img[data-sk]{background:linear-gradient(100deg,#f0f0ee 30%,#fafaf8 50%,#f0f0ee 70%) 0 0/220% 100%;animation:skm 1.4s linear infinite;color:transparent}
 .cs-frame img[data-sk]{background:none;animation:none}
 @keyframes skm{to{background-position:-220% 0}}
