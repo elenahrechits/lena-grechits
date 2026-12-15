@@ -559,42 +559,12 @@ html[data-anim="back"]::view-transition-new(root){animation:sk-new .6s cubic-bez
 .cases .case{position:sticky;top:var(--st,88px);transform-origin:50% 0;will-change:transform}
 .cases .case+.case{box-shadow:0 -14px 18px -14px rgba(20,25,70,.22)}
 @media (prefers-reduced-motion:reduce){.cases .case{position:relative;top:auto;transform:none!important}}
-/*Q-VARIANTS*/
 #billy-q{width:100%;margin-left:0}
-#billy-q .q-label,#billy-q .q-pull{display:none}
-#billy-q img{border:1px solid var(--line);border-radius:18px;background:#fff}
-#billy-q .q-label{align-items:center;gap:8px;font-size:.82em;font-weight:600;color:var(--mute);letter-spacing:.01em}
-#billy-q .q-label i{width:7px;height:7px;border-radius:50%;background:var(--dot);display:inline-block}
-#billy-q .q-pull{margin:0;font-family:Manrope,Inter,sans-serif;font-weight:600;letter-spacing:-.01em}
-#billy-q cite{display:block;font:400 .38em/1.4 Inter,sans-serif;font-style:normal;color:var(--mute);margin-top:10px;letter-spacing:0}
-/* 1: label above, larger image */
-#billy-q[data-qv="1"] .q-label{display:flex;margin-bottom:14px}
-#billy-q[data-qv="1"] img{width:min(100%,640px)}
-/* 2: tinted tile like the case cards */
-#billy-q[data-qv="2"]{background:#f1f3fa;border-radius:clamp(14px,2vw,22px);padding:clamp(16px,3vw,32px)}
-#billy-q[data-qv="2"] .q-label{display:flex;margin-bottom:16px}
-#billy-q[data-qv="2"] img{width:min(100%,640px);box-shadow:0 8px 28px rgba(20,25,70,.08)}
-/* 3: big pull quote, screenshot as proof */
-#billy-q[data-qv="3"] .q-pull{display:block;font-size:clamp(26px,3.6vw,40px);line-height:1.15;max-width:18ch;margin-bottom:22px}
-#billy-q[data-qv="3"] .q-pull::before{content:"";display:block;width:36px;height:4px;border-radius:4px;background:var(--dot);margin-bottom:18px}
-#billy-q[data-qv="3"] img{width:min(100%,560px)}
-/* 4: pasted note, slight tilt */
-#billy-q[data-qv="4"]{padding:10px 0 14px}
-#billy-q[data-qv="4"] .q-label{display:inline-flex;margin-bottom:16px;padding:6px 14px;border:1px solid var(--line);border-radius:80px;background:#fff}
-#billy-q[data-qv="4"] img{width:min(100%,640px);transform:rotate(-1.4deg);box-shadow:0 14px 40px rgba(20,25,70,.14);display:block}
-/* 5: blue band */
-#billy-q[data-qv="5"]{background:var(--dot);color:#fff;border-radius:clamp(14px,2vw,22px);padding:clamp(20px,4vw,44px)}
-#billy-q[data-qv="5"] .q-label{display:flex;margin-bottom:16px;color:rgba(255,255,255,.85)}
-#billy-q[data-qv="5"] .q-label i{background:#fff}
-#billy-q[data-qv="5"] .q-pull{display:block;font-size:clamp(24px,3.2vw,36px);line-height:1.15;margin-bottom:24px}
-#billy-q[data-qv="5"] cite{color:rgba(255,255,255,.75)}
-#billy-q[data-qv="5"] img{width:min(100%,600px);border:0;box-shadow:0 10px 36px rgba(0,0,30,.3)}
-#q-pick{position:fixed;top:64px;right:12px;z-index:90;display:flex;align-items:center;gap:4px;padding:5px 6px 5px 12px;background:#fff;border:1px solid var(--line);border-radius:800px;box-shadow:0 4px 18px rgba(20,25,60,.12);font-size:13px}
-#q-pick span{color:var(--mute);margin-right:4px}
-#q-pick button{font:inherit;border:0;background:transparent;color:var(--ink);padding:5px 11px;border-radius:800px;cursor:pointer}
-#q-pick button.on{background:var(--ink);color:#fff}
-@media (max-width:576px){#q-pick{top:12px}}
-/*/Q-VARIANTS*/
+#billy-q .q-tile{background:#f1f3fa;border-radius:clamp(14px,2vw,22px);padding:clamp(16px,3vw,32px);text-align:center}
+#billy-q .q-img{width:min(100%,448px);margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding-bottom:clamp(4px,.8vw,9px);box-shadow:0 8px 28px rgba(20,25,70,.08)}
+#billy-q .q-img img{display:block;width:100%;height:auto;border:0;border-radius:0}
+#billy-q .q-cap{margin:12px auto 0;color:#8a8a8a;font-size:12px;line-height:1.45;font-weight:400}
+@media (max-width:576px){#billy-q .q-img{width:100%}}
 img[data-sk]{background:linear-gradient(100deg,#f0f0ee 30%,#fafaf8 50%,#f0f0ee 70%) 0 0/220% 100%;animation:skm 1.4s linear infinite;color:transparent}
 .cs-frame img[data-sk]{background:none;animation:none}
 @keyframes skm{to{background-position:-220% 0}}
@@ -700,7 +670,7 @@ img[data-sk]{background:linear-gradient(100deg,#f0f0ee 30%,#fafaf8 50%,#f0f0ee 7
       <h2>Summary</h2>
       <dl><div class="row"><dt>Role</dt><dd>Senior Product Designer</dd></div><div class="row"><dt>Period</dt><dd>2025–2026</dd></div><div class="row"><dt>Team</dt><dd>Senior Product Designer, Product Owner, Tech Lead, four engineers, and one QA engineer</dd></div><div class="row"><dt>Status</dt><dd>Design work completed. The redesign has been rolling out in phases for about a year, and the broader rollout is still in progress.</dd></div><div class="row"><dt>Objectives</dt><dd><ul><li>Bring patient information, reports, and enrollment details together in one profile.</li><li>Make the portal’s main tables and patient statuses easier to understand.</li><li>Simplify new patient enrollment and establish consistent UI patterns across the portal.</li></ul></dd></div><div class="row"><dt>Outcome</dt><dd>The redesign connected three core areas of the portal through a shared patient profile. Each entry point leads to the section relevant to the task. The project also included a redesigned enrollment form and a design system for the portal.</dd></div></dl>
     </section>
-    <figure class="cs-fig st-quote" id="billy-q" data-qv="1"><div class="q-label"><i></i>Feedback from the Product Owner</div><blockquote class="q-pull">“You always push to simplify.”<cite>Billy, Product Owner</cite></blockquote><img data-sk src="assets/slack-message-from-the-product-manager-i-dd6faa43.jpg" alt="Slack message from the product manager: I really enjoy working with you, you always push to simplify. When the easy thought is to add another report status, you intuitively know that we should redefine existing categories instead of adding new ones." style="aspect-ratio:1280/492" loading="lazy"></figure>
+    <figure class="cs-fig st-quote" id="billy-q"><div class="q-tile"><div class="q-img"><img data-sk src="assets/slack-message-from-the-product-manager-i-dd6faa43.jpg" alt="Slack message from the product manager: I really enjoy working with you, you always push to simplify. When the easy thought is to add another report status, you intuitively know that we should redefine existing categories instead of adding new ones." style="aspect-ratio:1280/492" loading="lazy"></div><figcaption class="q-cap">Feedback from the Product Owner</figcaption></div></figure>
     <!-- DRAFT METRICS: edit the Before and After values in the two <span>s of each metric, and the label in <p> -->
     
     <!-- FEATURE 1. -->
