@@ -608,7 +608,7 @@ img[data-sk]{background:linear-gradient(100deg,#f0f0ee 30%,#fafaf8 50%,#f0f0ee 7
 <style>/*CHAIRS*/
 html.chairs-on .intro{position:relative}
 html.chairs-on .intro>*:not(.chairs-layer){position:relative;z-index:1}
-.chairs-layer{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;overflow:hidden;pointer-events:none;z-index:0}
+.chairs-layer{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;overflow:hidden;pointer-events:none;z-index:3}
 .chairs-layer svg{position:absolute;left:0;top:0;color:var(--ink,#111);will-change:transform}
 </style>
 </head>
@@ -1515,8 +1515,7 @@ document.querySelectorAll('.card').forEach(function(c){
       chairs.forEach(function(c){
         var dx=c.x-px,dy=c.y-py,d=Math.hypot(dx,dy)||1;
         if(d<R){var f=(1-d/R);f=f*f*(2.2+sp*.12);c.vx+=dx/d*f;c.vy+=dy/d*f;c.vr+=(dx>0?1:-1)*f*(Math.random()*2+1)*.6}
-        c.vx+=(c.fx*W-c.x)*.0016;c.vy+=(c.fy*H-c.y)*.0016;c.vr+=(c.hr-c.r)*.0012;
-        c.vx*=.955;c.vy*=.955;c.vr*=.94;c.x+=c.vx;c.y+=c.vy;c.r+=c.vr;
+        c.vx*=.972;c.vy*=.972;c.vr*=.965;c.x+=c.vx;c.y+=c.vy;c.r+=c.vr;
         if(c.x<c.w/2){c.x=c.w/2;c.vx=Math.abs(c.vx)*.6}else if(c.x>W-c.w/2){c.x=W-c.w/2;c.vx=-Math.abs(c.vx)*.6}
         if(c.y<c.h/2){c.y=c.h/2;c.vy=Math.abs(c.vy)*.6}else if(c.y>H-c.h/2){c.y=H-c.h/2;c.vy=-Math.abs(c.vy)*.6}
       });
