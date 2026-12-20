@@ -613,9 +613,9 @@ html.chairs-on .intro>*:not(.chairs-layer){position:relative;z-index:1}
 </style>
 <style>/*EXPBAR*/
 .exp-home>ul{--pad:clamp(26px,3.4vw,38px);--lp:clamp(18px,2.6vw,26px);position:relative;padding-left:var(--pad)}
-.exp-home>ul::before,.exp-home>ul::after{content:"";position:absolute;left:0;top:0;width:2px;border-radius:2px}
-.exp-home>ul::before{bottom:0;background:#e3e3e0}
-.exp-home>ul::after{height:calc(var(--ep,0) * 100%);background:var(--ink,#111)}
+.exp-home>ul::before,.exp-home>ul::after{content:"";position:absolute;left:0;top:var(--lt,24px);width:2px;margin-left:0;border-radius:2px}
+.exp-home>ul::before{height:var(--ls,0px);background:#e3e3e0}
+.exp-home>ul::after{height:calc(var(--ls,0px) * var(--ep,0));background:var(--ink,#111)}
 .exp-home>ul>li{position:relative;border-top:0;padding:var(--lp) 0}
 .exp-home>ul>li:first-child{padding-top:6px}
 .exp-home>ul>li:last-child{padding-bottom:6px}
@@ -1551,18 +1551,20 @@ document.querySelectorAll('.card').forEach(function(c){
 (function(){
   var ul=document.querySelector('.exp-home>ul');if(!ul)return;
   var lis=[].slice.call(ul.children),tick=false;
+  function dotY(li){var b=li.getBoundingClientRect();return b.top+(li===lis[0]?6:parseFloat(getComputedStyle(li).paddingTop))+18}
   function upd(){
     tick=false;
     var r=ul.getBoundingClientRect(),line=innerHeight*.25;
-    var p=(line-r.top)/r.height;p=Math.max(0,Math.min(1,p));
+    var y0=dotY(lis[0]),y1=dotY(lis[lis.length-1]),span=Math.max(1,y1-y0);
+    ul.style.setProperty('--lt',(y0-r.top-1).toFixed(1)+'px');
+    ul.style.setProperty('--ls',(span+2).toFixed(1)+'px');
+    var p=Math.max(0,Math.min(1,(line-y0)/span));
     ul.style.setProperty('--ep',p.toFixed(4));
-    lis.forEach(function(li){
-      var b=li.getBoundingClientRect(),first=li===lis[0],y=b.top+(first?6:parseFloat(getComputedStyle(li).paddingTop))+18;
-      li.classList.toggle('on',y<=line);
-    });
+    lis.forEach(function(li){li.classList.toggle('on',dotY(li)<=line)});
   }
   function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('hashchange',req);
+  addEventListener('load',req);
   upd();
 })();
 </script>
