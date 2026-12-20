@@ -611,6 +611,15 @@ html.chairs-on .intro>*:not(.chairs-layer){position:relative;z-index:1}
 .chairs-layer{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;overflow:hidden;pointer-events:none;z-index:3}
 .chairs-layer svg{position:absolute;left:0;top:0;color:var(--ink,#111);will-change:transform}
 </style>
+<style>/*EXPBAR*/
+.exp-home>ul{position:relative;padding-left:clamp(22px,3vw,34px)}
+.exp-home>ul::before,.exp-home>ul::after{content:"";position:absolute;left:0;top:0;width:2px;border-radius:2px}
+.exp-home>ul::before{bottom:0;background:#e3e3e0}
+.exp-home>ul::after{height:calc(var(--ep,0) * 100%);background:var(--ink,#111)}
+.exp-home>ul>li{border-top:0;padding:clamp(18px,2.6vw,26px) 0}
+.exp-home>ul>li:first-child{padding-top:6px}
+.exp-home>ul>li:last-child{padding-bottom:6px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1532,6 +1541,21 @@ document.querySelectorAll('.card').forEach(function(c){
   window.addEventListener('hashchange',sync);
   window.addEventListener('resize',function(){if(on){destroy();build();if(!reduce&&!raf)raf=requestAnimationFrame(tick)}});
   if(document.readyState==='complete')sync();else window.addEventListener('load',sync);
+})();
+</script>
+<script>/*EXPBAR*/
+(function(){
+  var ul=document.querySelector('.exp-home>ul');if(!ul)return;
+  var tick=false;
+  function upd(){
+    tick=false;
+    var r=ul.getBoundingClientRect(),line=innerHeight*.62;
+    var p=(line-r.top)/r.height;p=Math.max(0,Math.min(1,p));
+    ul.style.setProperty('--ep',p.toFixed(4));
+  }
+  function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('hashchange',req);
+  upd();
 })();
 </script>
 <script>(function(){function done(i){i.removeAttribute('data-sk')}[].forEach.call(document.querySelectorAll('img[data-sk]'),function(i){if(i.complete&&i.naturalWidth)done(i);else{i.addEventListener('load',function(){done(i)});i.addEventListener('error',function(){done(i)})}});})();</script></body>
