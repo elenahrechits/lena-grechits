@@ -612,13 +612,17 @@ html.chairs-on .intro>*:not(.chairs-layer){position:relative;z-index:1}
 .chairs-layer svg{position:absolute;left:0;top:0;color:var(--ink,#111);will-change:transform}
 </style>
 <style>/*EXPBAR*/
-.exp-home>ul{position:relative;padding-left:clamp(22px,3vw,34px)}
+.exp-home>ul{--pad:clamp(26px,3.4vw,38px);--lp:clamp(18px,2.6vw,26px);position:relative;padding-left:var(--pad)}
 .exp-home>ul::before,.exp-home>ul::after{content:"";position:absolute;left:0;top:0;width:2px;border-radius:2px}
 .exp-home>ul::before{bottom:0;background:#e3e3e0}
 .exp-home>ul::after{height:calc(var(--ep,0) * 100%);background:var(--ink,#111)}
-.exp-home>ul>li{border-top:0;padding:clamp(18px,2.6vw,26px) 0}
+.exp-home>ul>li{position:relative;border-top:0;padding:var(--lp) 0}
 .exp-home>ul>li:first-child{padding-top:6px}
 .exp-home>ul>li:last-child{padding-bottom:6px}
+.exp-home>ul>li::before{content:"";position:absolute;z-index:1;left:calc(-1 * var(--pad) - 5px);top:calc(var(--lp) + 18px - 6px);width:12px;height:12px;border-radius:50%;background:#d3d3d0;box-shadow:0 0 0 4px #fff;transform:scale(.7);transition:background .35s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.exp-home>ul>li:first-child::before{top:calc(6px + 18px - 6px)}
+.exp-home>ul>li.on::before{background:var(--ink,#111);transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.exp-home>ul>li::before{transition:none}}
 </style>
 </head>
 <body>
@@ -1546,12 +1550,16 @@ document.querySelectorAll('.card').forEach(function(c){
 <script>/*EXPBAR*/
 (function(){
   var ul=document.querySelector('.exp-home>ul');if(!ul)return;
-  var tick=false;
+  var lis=[].slice.call(ul.children),tick=false;
   function upd(){
     tick=false;
-    var r=ul.getBoundingClientRect(),line=innerHeight*.62;
+    var r=ul.getBoundingClientRect(),line=innerHeight*.25;
     var p=(line-r.top)/r.height;p=Math.max(0,Math.min(1,p));
     ul.style.setProperty('--ep',p.toFixed(4));
+    lis.forEach(function(li){
+      var b=li.getBoundingClientRect(),first=li===lis[0],y=b.top+(first?6:parseFloat(getComputedStyle(li).paddingTop))+18;
+      li.classList.toggle('on',y<=line);
+    });
   }
   function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('hashchange',req);
