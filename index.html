@@ -631,8 +631,7 @@ body{background:transparent!important}
 .intro .me{border-radius:28%}
 #fluid-bg,#grain-bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
 #fluid-bg{filter:blur(38px) saturate(1.05);transform:scale(1.12)}
-#grain-bg{opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .55  0 0 0 0 .55  0 0 0 1.6 -.55'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-#grain-bg{display:none}
+#grain-bg{opacity:.28;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .55  0 0 0 0 .55  0 0 0 1.6 -.55'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 #fluid-bg.fallback{background:radial-gradient(60% 50% at 90% 20%,rgba(90,190,215,.35),transparent),radial-gradient(50% 50% at 80% 80%,rgba(100,200,160,.3),transparent)}
 </style>
 </head>
